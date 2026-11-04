@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoSense | Tecnologia para Gestão Ambiental e Qualidade</title>
+  <meta name="description" content="EcoSense: soluções para licenciamento ambiental, gestão de não conformidades ISO 14001 e ISO 9001." />
+  <style>
+    :root {
+      --bg: #f6faf7;
+      --card: #ffffff;
+      --text: #173128;
+      --muted: #62756d;
+      --primary: #176b45;
+      --primary-dark: #0f4d33;
+      --accent: #7fcf9b;
+      --line: #dce9e1;
+      --sigla: #2f8f5b;
+      --verdeaudit: #118a6a;
+      --qualdit: #2d6cdf;
+      --shadow: 0 18px 45px rgba(18, 74, 48, 0.10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f4faf6 0%, #ffffff 42%, #f8fbfa 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(246, 250, 247, 0.90);
+      border-bottom: 1px solid rgba(220, 233, 225, .9);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -.02em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), #48a874);
+      display: grid;
+      place-items: center;
+      color: white;
+      box-shadow: var(--shadow);
+      font-size: 1.15rem;
+    }
+
+    .nav-links { display: flex; gap: 26px; align-items: center; color: var(--muted); font-weight: 600; }
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: .2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 10px 28px rgba(23,107,69,.20); }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-secondary { background: white; border-color: var(--line); color: var(--primary-dark); }
+    .btn-secondary:hover { border-color: #b9d8c5; transform: translateY(-1px); }
+
+    .hero {
+      padding: 88px 0 72px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      right: -160px;
+      top: -80px;
+      background: radial-gradient(circle, rgba(127,207,155,.28), rgba(127,207,155,0));
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: .9rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4.6rem);
+      line-height: 1.03;
+      margin: 0 0 22px;
+      letter-spacing: -.045em;
+    }
+
+    .hero p {
+      font-size: 1.16rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 0 30px;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .hero-panel {
+      background: rgba(255,255,255,.85);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .mini-dashboard {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .mini-card {
+      background: #fbfdfc;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .mini-card strong { display: block; font-size: 1.45rem; margin-top: 6px; }
+    .mini-card span { color: var(--muted); font-size: .9rem; }
+
+    .mini-card.wide { grid-column: span 2; }
+    .progress { height: 10px; background: #e9f1ec; border-radius: 999px; overflow: hidden; margin-top: 12px; }
+    .progress > div { height: 100%; width: 78%; background: linear-gradient(90deg, var(--primary), var(--accent)); }
+
+    section { padding: 78px 0; }
+    .section-head { max-width: 760px; margin-bottom: 34px; }
+    .section-head h2 { font-size: clamp(2rem, 3.8vw, 3.1rem); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.035em; }
+    .section-head p { color: var(--muted); margin: 0; }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 12px 34px rgba(22, 73, 48, .06);
+      transition: .2s ease;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+    .product-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+    }
+    .sigla .product-icon { background: var(--sigla); }
+    .verdeaudit .product-icon { background: var(--verdeaudit); }
+    .qualdit .product-icon { background: var(--qualdit); }
+
+    .product-card h3 { margin: 0 0 6px; font-size: 1.45rem; }
+    .product-sub { color: var(--muted); font-weight: 700; font-size: .92rem; margin-bottom: 16px; }
+    .product-card p { color: var(--muted); margin-top: 0; }
+    .features { list-style: none; padding: 0; margin: 10px 0 22px; }
+    .features li { padding: 7px 0 7px 26px; position: relative; color: #42564e; }
+    .features li::before { content: "✓"; position: absolute; left: 0; color: var(--primary); font-weight: 900; }
+    .product-card .btn { margin-top: auto; width: 100%; }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .benefit {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .benefit h4 { margin: 10px 0 8px; }
+    .benefit p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .about-box, .cta {
+      border-radius: 22px;
+      padding: 32px;
+      border: 1px solid var(--line);
+    }
+    .about-box { background: white; }
+    .about-box p { color: var(--muted); }
+    .cta { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: white; }
+    .cta p { color: rgba(255,255,255,.80); }
+    .cta .btn-secondary { background: white; color: var(--primary-dark); border-color: white; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+
+    .footer-row { display: flex; justify-content: space-between; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .mobile-toggle { display: none; border: 1px solid var(--line); background: white; border-radius: 10px; padding: 9px 11px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .about { grid-template-columns: 1fr; }
+      .products { grid-template-columns: 1fr; }
+      .benefits { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; position: absolute; left: 18px; right: 18px; top: 72px; background: white; border: 1px solid var(--line); border-radius: 16px; padding: 18px; flex-direction: column; align-items: stretch; box-shadow: var(--shadow); }
+      .nav-links.open { display: flex; }
+      .mobile-toggle { display: inline-block; }
+      .nav > .btn-primary { display: none; }
+    }
+
+    @media (max-width: 620px) {
+      .hero { padding-top: 58px; }
+      .benefits { grid-template-columns: 1fr; }
+      .mini-dashboard { grid-template-columns: 1fr; }
+      .mini-card.wide { grid-column: span 1; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="brand" aria-label="EcoSense">
+        <span class="brand-mark">🌿</span>
+        <span>EcoSense</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#solucoes">Soluções</a>
+        <a href="#beneficios">Benefícios</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a class="btn btn-primary" href="#contato">Solicitar demonstração</a>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Tecnologia • Sustentabilidade • Conformidade</div>
+          <h1>Gestão ambiental e qualidade com mais controle e inteligência.</h1>
+          <p>
+            A EcoSense desenvolve soluções digitais para empresas que precisam organizar processos de licenciamento ambiental,
+            auditorias, não conformidades e planos de ação com rastreabilidade, indicadores e gestão de prazos.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#solucoes">Conhecer soluções</a>
+            <a class="btn btn-secondary" href="#contato">Falar com a EcoSense</a>
+          </div>
+        </div>
+
+        <div class="hero-panel" aria-label="Painel ilustrativo EcoSense">
+          <div class="mini-dashboard">
+            <div class="mini-card">
+              <span>Conformidade geral</span>
+              <strong>92%</strong>
+            </div>
+            <div class="mini-card">
+              <span>Ações no prazo</span>
+              <strong>87%</strong>
+            </div>
+            <div class="mini-card wide">
+              <span>Evolução de conformidade</span>
+              <div class="progress"><div></div></div>
+            </div>
+            <div class="mini-card">
+              <span>Licenças monitoradas</span>
+              <strong>146</strong>
+            </div>
+            <div class="mini-card">
+              <span>NCs em andamento</span>
+              <strong>18</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="solucoes">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Nossas soluções</div>
+          <h2>Três produtos para desafios essenciais da sua organização.</h2>
+          <p>Uma estrutura tecnológica focada em conformidade ambiental, gestão de auditorias e melhoria contínua.</p>
+        </div>
+
+        <div class="products">
+          <article class="product-card sigla">
+            <div class="product-icon">📋</div>
+            <h3>SIGLA</h3>
+            <div class="product-sub">Gestão de Licenciamento Ambiental</div>
+            <p>Ferramenta para controlar licenças, condicionantes, documentos, responsáveis e prazos ambientais em um único ambiente.</p>
+            <ul class="features">
+              <li>Cadastro de licenças e processos</li>
+              <li>Gestão de condicionantes</li>
+              <li>Alertas de vencimentos e prazos</li>
+              <li>Documentos e evidências centralizados</li>
+              <li>Indicadores e visão gerencial</li>
+            </ul>
+            <a href="https://verdaudit.vercel.app/" class="btn btn-secondary">Quero conhecer o SIGLA</a>
+          </article>
+
+          <article class="product-card verdeaudit">
+            <div class="product-icon">🌱</div>
+            <h3>VerdeAudit</h3>
+            <div class="product-sub">Não Conformidades ISO 14001</div>
+            <p>Ferramenta para gerenciar auditorias ambientais, não conformidades, planos de ação e acompanhamento da eficácia das ações.</p>
+            <ul class="features">
+              <li>Auditorias internas e externas</li>
+              <li>Registro e classificação de NCs</li>
+              <li>Planos de ação com responsáveis</li>
+              <li>Controle de prazos e status</li>
+              <li>Dashboards e evolução da conformidade</li>
+            </ul>
+            <a href="https://auditoria14.vercel.app/" class="btn btn-secondary">Quero conhecer o VerdeAudit</a>
+          </article>
+
+          <article class="product-card qualdit">
+            <div class="product-icon">✓</div>
+            <h3>Qualdit</h3>
+            <div class="product-sub">Não Conformidades ISO 9000 / ISO 9001</div>
+            <p>Ferramenta para estruturar a gestão da qualidade, acompanhar não conformidades, causas, ações corretivas e melhoria contínua.</p>
+            <ul class="features">
+              <li>Registro e tratamento de NCs</li>
+              <li>Análise de causas</li>
+              <li>Planos de ação e responsáveis</li>
+              <li>Verificação de eficácia</li>
+              <li>Indicadores da qualidade e histórico</li>
+            </ul>
+            <a href="https://verdaudit.vercel.app/" class="btn btn-secondary">Quero conhecer o Qualdit</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="beneficios">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Por que EcoSense</div>
+          <h2>Menos controles dispersos. Mais rastreabilidade e gestão.</h2>
+        </div>
+
+        <div class="benefits">
+          <div class="benefit"><div>🗂️</div><h4>Centralização</h4><p>Substitua planilhas e controles isolados por uma base única de informações.</p></div>
+          <div class="benefit"><div>⏰</div><h4>Gestão de prazos</h4><p>Acompanhe vencimentos, ações pendentes e compromissos importantes.</p></div>
+          <div class="benefit"><div>📊</div><h4>Indicadores</h4><p>Visualize resultados, tendências e pontos críticos por meio de dashboards.</p></div>
+          <div class="benefit"><div>🔎</div><h4>Rastreabilidade</h4><p>Mantenha histórico de ocorrências, responsáveis, evidências e decisões.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container about">
+        <div class="about-box">
+          <div class="eyebrow">Sobre a EcoSense</div>
+          <h2>Tecnologia aplicada à sustentabilidade e à qualidade.</h2>
+          <p>
+            A EcoSense cria soluções que ajudam organizações a transformar processos complexos de conformidade em rotinas mais simples,
+            organizadas e mensuráveis. Nosso foco está em apoiar equipes ambientais, da qualidade, auditoria e gestão na tomada de decisão baseada em dados.
+          </p>
+          <p><strong>SIGLA + VerdeAudit + Qualdit</strong> formam um ecossistema voltado a licenciamento ambiental, ISO 14001 e gestão da qualidade.</p>
+        </div>
+
+        <div class="cta" id="contato">
+          <div class="eyebrow" style="color:#bde8cc">Demonstração</div>
+          <h2>Veja como a EcoSense pode apoiar sua empresa.</h2>
+          <p>Entre em contato para apresentar sua necessidade e conhecer a solução mais adequada para sua operação.</p>
+          <a class="btn btn-secondary" href="mailto:contato@ecosense.com.br?subject=Solicita%C3%A7%C3%A3o%20de%20demonstra%C3%A7%C3%A3o%20EcoSense">Solicitar demonstração</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div><strong>EcoSense</strong> — Tecnologia, Sustentabilidade, Conformidade e Qualidade.</div>
+      <div>© <span id="year"></span> EcoSense. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.getElementById('mobileToggle');
+    const nav = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  </script>
+</body>
+</html>
