@@ -1,0 +1,33 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 116">
+<title>VerdeNexo Tecnologia</title>
+<defs>
+ <linearGradient id="leaf" x2=".35" y2="1">
+  <stop stop-color="#40ce8b"/><stop offset=".5" stop-color="#0b936c"/><stop offset="1" stop-color="#102749"/>
+ </linearGradient>
+ <circle id="pin" r="11" fill="white" stroke-width="10"/>
+</defs>
+<g transform="scale(.24) translate(-310 -182)">
+ <g fill="url(#leaf)">
+  <path d="M506 186 403 327 381 393 506 518ZM506 607 427 545 461 511 506 554ZM518 186 585 275 518 342ZM518 359 610 267V225H622V271L563 330V394L518 439ZM574 334 605 303Q622 323 626 343L589 380H574ZM518 456 581 392H655L692 355V318H704V359L660 404H602L552 455V471L581 441H664L698 476V520H686V481L659 453H592L518 529ZM518 545 598 465H638L611 534 530 598V649L518 662ZM333 320V369L385 421 412 527 455 484 339 367V320ZM606 380 651 333V281L690 242 699 250 663 286V338L635 366 640 380Z"/>
+  <path fill="#087755" d="M506 186 448 372 506 430ZM518 186 552 308 585 275Z" opacity=".42"/>
+  <path fill="#48d298" d="M443 272 448 372 403 327ZM443 272 506 186 473 300Z" opacity=".65"/>
+  <path fill="#03504b" opacity=".56" d="M448 372 466 478 506 518V430ZM463 492 506 607V535ZM518 545 553 510 530 598Z"/>
+  <path fill="#0a8766" d="M463 492 427 528 427 545 506 607Z"/>
+  <path fill="#07574f" d="M553 510 638 465 548 537Z"/>
+ </g>
+ <path fill="none" stroke="#128965" stroke-width="12" d="M374 255V333L403 362M333 318V369L389 425M330 532H382L409 504M379 585L460 503"/>
+ <path fill="#10515b" d="M594 429 606 417H717V429Z"/>
+ <path fill="none" stroke="#10334a" stroke-width="12" d="M626 473 652 499V580"/>
+ <g stroke="#102747">
+  <use href="#pin" x="374" y="252"/><use href="#pin" x="333" y="313"/>
+  <use href="#pin" x="616" y="216"/><use href="#pin" x="698" y="313"/>
+  <use href="#pin" x="717" y="423"/><use href="#pin" x="693" y="526"/>
+  <use href="#pin" x="652" y="580"/><use href="#pin" x="379" y="585"/>
+  <use href="#pin" x="331" y="532"/><use href="#pin" x="694" y="247" stroke="#138962"/>
+ </g>
+</g>
+<g font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle">
+ <text x="292" y="57" fill="#102747" font-size="51" textLength="350" lengthAdjust="spacingAndGlyphs">VERDENEXO</text>
+ <text x="292" y="94" fill="#10815f" font-size="33" textLength="273" lengthAdjust="spacingAndGlyphs">TECNOLOGIA</text>
+</g>
+</svg>
