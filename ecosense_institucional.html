@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VerdeNexo Tecnologia | Tecnologia para Gestão Ambiental e Qualidade</title>
-  <meta name="description" content="VerdeNexo Tecnologia: soluções para licenciamento ambiental, gestão de não conformidades ISO 14001 e ISO 9001." />
+  <meta name="description" content="VerdeNexo Tecnologia: soluções para licenciamento ambiental, auditorias ISO 14001 e ISO 9001 e desenho de plantas baixas." />
   <style>
     :root {
       --bg: #f6faf7;
@@ -162,7 +162,7 @@
 
     .products {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
 
@@ -191,6 +191,7 @@
     }
     .licencapro .product-icon { background: var(--licencapro); }
     .verdeaudit .product-icon { background: var(--verdeaudit); }
+    .traco .product-icon { background: #b95022; }
     .qualdit .product-icon { background: var(--qualdit); }
 
     .product-card h3 { margin: 0 0 6px; font-size: 1.45rem; }
@@ -332,8 +333,8 @@
       <div class="container">
         <div class="section-head">
           <div class="eyebrow">Nossas soluções</div>
-          <h2>Três produtos para desafios essenciais da sua organização.</h2>
-          <p>Uma estrutura tecnológica focada em conformidade ambiental, gestão de auditorias e melhoria contínua.</p>
+          <h2>Quatro soluções da VerdeNexo.</h2>
+          <p>Gerencie licenças, acompanhe auditorias, organize a gestão da qualidade ou desenhe plantas baixas.</p>
         </div>
 
         <div class="products">
@@ -381,6 +382,21 @@
             </ul>
             <a href="https://verdaudit.vercel.app/" class="btn btn-secondary">Quero conhecer o Qualdit</a>
           </article>
+
+          <article class="product-card traco">
+            <div class="product-icon" aria-hidden="true">📐</div>
+            <h3>Traço</h3>
+            <div class="product-sub">Desenho de plantas baixas</div>
+            <p>Desenhe a planta de um ambiente e teste onde os móveis cabem antes de mudar tudo de lugar.</p>
+            <ul class="features">
+              <li>Paredes retas e diagonais</li>
+              <li>Régua para conferir medidas</li>
+              <li>Móveis, portas, janelas e escadas</li>
+              <li>Projetos em JSON e imagens em PNG</li>
+              <li>Versão gratuita sem cadastro</li>
+            </ul>
+            <a href="https://traco-plan.web.app/" class="btn btn-secondary">Quero conhecer o Traço</a>
+          </article>
         </div>
       </div>
     </section>
@@ -410,7 +426,7 @@
             A VerdeNexo Tecnologia cria soluções que ajudam organizações a transformar processos complexos de conformidade em rotinas mais simples,
             organizadas e mensuráveis. Nosso foco está em apoiar equipes ambientais, da qualidade, auditoria e gestão na tomada de decisão baseada em dados.
           </p>
-          <p><strong>LicençaPro + VerdeAudit + Qualdit</strong> formam um ecossistema voltado a licenciamento ambiental, ISO 14001 e gestão da qualidade.</p>
+          <p><strong>LicençaPro, VerdeAudit e Qualdit</strong> apoiam a gestão ambiental e da qualidade. Com o <strong>Traço</strong>, você também pode planejar espaços diretamente no navegador.</p>
         </div>
 
         <div class="cta" id="contato">
